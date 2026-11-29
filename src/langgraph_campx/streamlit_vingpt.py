@@ -1,7 +1,7 @@
 import uuid
 import streamlit as st
 from langchain_core.messages import HumanMessage
-from langgraph_backend import wf
+from langgraph_db_backend import wf, retrieve_all_threads
 
 
 #################################  UTILITY  #################################
@@ -64,7 +64,7 @@ if "chat_threads" not in st.session_state:
     st.session_state["chat_threads"] = []
 
 add_thread(st.session_state["thread_id"])
-
+st.session_state["chat_threads"] = retrieve_all_threads()
 
 #################################  SIDEBAR  #################################
 st.sidebar.title("vinGPT")
